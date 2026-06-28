@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tiposcopio Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Contenedor del video de la cámara -->
+    <video id="video" autoplay playsinline muted></video>
+
+    <!-- Máscara del Tiposcopio (Alto Contraste) -->
+    <div class="mascara-contenedor">
+        <div class="franja-oscura superior"></div>
+        <div class="ventana-lectura">
+            <!-- Guía visual opcional para centrar el texto -->
+            <div class="linea-guia"></div>
+        </div>
+        <div class="franja-oscura inferior"></div>
+    </div>
+
+    <!-- Mensaje de error oculto por defecto -->
+    <div id="error-msg" class="error-oculto">
+        <p>Por favor, permite el acceso a la cámara y asegúrate de usar HTTPS.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

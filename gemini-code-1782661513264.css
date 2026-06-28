@@ -1,0 +1,79 @@
+/* Reset básico para pantalla completa móvil */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: sans-serif;
+}
+
+/* El video ocupa todo el fondo */
+#video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Contenedor de la máscara sobre el video */
+.mascara-contenedor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    pointer-events: none; /* Permite tocar la pantalla si es necesario */
+}
+
+/* Las franjas negras que tapan el entorno */
+.franja-oscura {
+    background-color: rgba(0, 0, 0, 0.95); /* Negro casi total para evitar encandilamiento */
+    flex: 1; /* Se expanden equitativamente */
+}
+
+/* La ventana de lectura (rendija transparente) */
+.ventana-lectura {
+    height: 60px; /* Alto de la línea de lectura. Podés achicarlo a 40px si es mucho */
+    width: 100%;
+    background-color: transparent;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.95); /* Refuerzo de aislamiento */
+    position: relative;
+}
+
+/* Línea roja sutil para ayudar a guiar el renglón */
+.linea-guia {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgba(255, 0, 0, 0.4);
+}
+
+/* Estilo para avisos de error */
+.error-oculto {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ff3333;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    z-index: 3;
+    text-align: center;
+    width: 80%;
+}
